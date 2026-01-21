@@ -1,0 +1,29 @@
+name = "flix-iptv"
+compatibility_date = "2023-10-02"
+pages_build_output_dir = "./dist"
+
+# تكوين KV Namespaces
+# ملاحظة: يجب استبدال الـ id بالقيم الحقيقية بعد تنفيذ أمر create
+[[kv_namespaces]]
+binding = "PAYMENTS_KV"
+id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+[[kv_namespaces]]
+binding = "USER_DATA"
+id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+[[kv_namespaces]]
+binding = "SESSIONS_KV"
+id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+# المتغيرات البيئية العامة (غير الحساسة)
+[vars]
+INVOICE_AMOUNT_3_MONTHS = "25"
+INVOICE_AMOUNT_6_MONTHS = "45"
+INVOICE_AMOUNT_12_MONTHS = "70"
+INVOICE_CURRENCY = "USD"
+BASE_URL = "https://flix-iptv.pages.dev"
+ENVIRONMENT = "production"
+
+# ملاحظة: المفاتيح الحساسة (SECRET_API_KEY, IPN_PIN)
+# لا يتم وضعها هنا بل يتم إضافتها عبر: wrangler secret put

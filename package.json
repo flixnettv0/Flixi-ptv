@@ -1,0 +1,21 @@
+{
+  "name": "flix-iptv-production",
+  "version": "1.0.0",
+  "description": "Flix-IPTV Complete Solution with NOWPayments Integration",
+  "main": "functions/[[path]].js",
+  "scripts": {
+    "dev": "wrangler pages dev ./src/pages --binding PAYMENTS_KV=xxx --binding USER_DATA=xxx",
+    "deploy": "wrangler pages publish ./src/pages",
+    "kv:setup": "wrangler kv:namespace create PAYMENTS_KV && wrangler kv:namespace create USER_DATA && wrangler kv:namespace create SESSIONS_KV"
+  },
+  "dependencies": {
+    "itty-router": "^4.0.14"
+  },
+  "devDependencies": {
+    "wrangler": "^3.15.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "private": true
+}
